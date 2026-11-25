@@ -32,7 +32,7 @@ Parameters when starting an experiment:
 | parameter | meaning |
 | --- | --- |
 | nodes | `node0` plus the workers (default 4) |
-| hardware | node type, all nodes the same (default `m400`) |
+| hardware | node type, all nodes the same (default `xl170`) |
 | datasets | `none`; `base`: `classics-60` and `sample-2000` (about 20 min); `all` (default): also `weak-1` to `weak-N` (about 1 h in total) |
 
 All nodes run Ubuntu 22.04 on one LAN, `node0` to `nodeN` at `10.10.1.1`
@@ -46,7 +46,7 @@ clone in `/local/repository`, as the experiment user:
    Go programs, waits (up to 30 min) for every worker and runs
    `check_cluster.sh`;
 4. `node0` prepares the chosen datasets with `cluster_datasets.sh` and
-   `weak_datasets.sh 5` (docs/datasets-and-hdfs.md). This happens once: a
+   `weak_datasets.sh 6` (docs/datasets-and-hdfs.md). This happens once: a
    reboot restarts the daemons but does not repeat it;
 5. `node0` installs the PySpark baseline (`setup_pyspark.sh`,
    docs/benchmarks.md).
@@ -128,6 +128,14 @@ Ubuntu 22.04.
 | 1.5 GB WordCount scan | 24 of 24 tasks `NODE_LOCAL`, 8 on each worker | |
 | Spark and HDFS ports from outside the experiment | blocked, SSH open | |
 | `use_workers.sh` with 1, 2 and 3 workers | executors on that many workers, WordCount correct | |
+
+On `xl170` nodes: `node0` and 3 workers, each with 10 cores / 20 hardware
+threads and 64 GB RAM, on Ubuntu 22.04. The benchmarks ran on these nodes
+(results/cloudlab-2026-11-25).
+
+| test | result | time |
+| --- | --- | --- |
+| experiment from `profile.py` with `datasets` = `base`, nothing done by hand | `OK`, set up as the experiment user, `classics-60` and `sample-2000` checked, PySpark baseline tested | 25 min 35 s |
 
 The first job after a Spark restart took about 22 s on the small corpus. The
 cause is unknown, so benchmarks should not time that job.
