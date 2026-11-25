@@ -6,7 +6,7 @@ run_clientbench: 11:28:55 repetition 3/4: go
 run_clientbench: 11:29:13 repetition 3/4: pyspark
 run_clientbench: 11:29:58 repetition 4/4: pyspark
 run_clientbench: 11:30:43 repetition 4/4: go
-run_clientbench: 11:30:59 done: /users/apapan03/results/client.jsonl
+run_clientbench: 11:30:59 done: /users/<user>/results/client.jsonl
 | case | rows | Go median (ms) | p95 | n | PySpark median (ms) | p95 | n | PySpark / Go |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | process | 1 | 56.2 | 1113 | 20 | 628.9 | 695.1 | 20 | 11.19 |

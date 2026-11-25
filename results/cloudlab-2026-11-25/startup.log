@@ -1,5 +1,5 @@
 startup: 2026-11-25T07:09:34Z starting as master (3 workers, datasets: base)
-startup: 2026-11-25T07:09:34Z running: copying the repository to /users/apapan03/EPL452
+startup: 2026-11-25T07:09:34Z running: copying the repository to /users/<user>/EPL452
 startup: 2026-11-25T07:09:34Z running: installing Java
 startup: 2026-11-25T07:09:57Z running: starting the HDFS NameNode and the Spark master
 setup_hdfs: downloading https://dlcdn.apache.org/hadoop/common/hadoop-3.4.3/hadoop-3.4.3.tar.gz
@@ -9,8 +9,8 @@ setup_hdfs: starting namenode
 setup_hdfs: NameNode up: Safe mode is OFF
 setup_hdfs: done: namenode on node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us, fs.defaultFS=hdfs://node0:9000
 setup_spark: downloading https://dlcdn.apache.org/spark/spark-4.0.5/spark-4.0.5-bin-hadoop3.tgz
-starting org.apache.spark.deploy.master.Master, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.deploy.master.Master-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
-starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+starting org.apache.spark.deploy.master.Master, logging to /mydata/spark/logs/spark-<user>-org.apache.spark.deploy.master.Master-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-<user>-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
 setup_spark: done: master on 10.10.1.1
 startup: 2026-11-25T07:11:20Z running: building the Go programs
 go: downloading github.com/apache/spark-connect-go v0.1.1-0.20250826122459-0e3d565b63e6
@@ -48,7 +48,7 @@ Hostname: 10.10.1.4
 DFS Remaining: 56800845824 (52.90 GB)
 Safe mode is OFF
 check_hdfs: OK: hdfs://node0:9000 is writable and readable
-load_hdfs: copying 3 files (409 bytes) from /users/apapan03/EPL452/testdata/small/corpus to /datasets/corpus
+load_hdfs: copying 3 files (409 bytes) from /users/<user>/EPL452/testdata/small/corpus to /datasets/corpus
 load_hdfs: copied in 4201 ms
   Total size:	409 B
   Total files:	3
