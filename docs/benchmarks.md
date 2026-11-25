@@ -55,10 +55,10 @@ tail -f ~/results/bench.log
 
 With 3 workers a repetition is 5 configurations (`weak-3` on 1, 2 and 3
 workers, `weak-1` on 1, `weak-2` on 2; `weak-3` on 3 belongs to both
-experiments and runs once), times 2 jobs and 2 clients: 20 runs. On `m510`
-nodes with 2 copies of `sample-2000` per worker (`weak_datasets.sh 2`), a
-repetition took 27 minutes (results/cloudlab-2026-11-21); with 5 copies per
-worker it takes about 2.5 times as long, mostly Inverted Index on one worker.
+experiments and runs once), times 2 jobs and 2 clients: 20 runs. On `xl170`
+nodes with 6 copies of `sample-2000` per worker (`weak_datasets.sh 6`), a
+repetition took 51 minutes (results/cloudlab-2026-11-25), almost a third of it
+Inverted Index on one worker.
 With less time, run `-j wordcount` first or fewer repetitions; repetitions can
 be added to the same file later, e.g. `-s 3 -r 2` after two.
 
@@ -77,13 +77,13 @@ be added to the same file later, e.g. `-s 3 -r 2` after two.
   between them, so slow drifts in the cluster affect both clients alike. The
   summary reports medians.
 * The first run of a job after the workers change is slower than the second
-  (on 3 workers by 3 to 4.5 s for WordCount and 5 to 8 s for Inverted Index
+  (on 3 workers by 3.5 to 4.5 s for WordCount and 4 to 7 s for Inverted Index
   on `weak-3`), whichever client it is: most likely the executors' JVMs are still
   warming up, as the warm-up job is small, may not reach every executor and
   does not run Inverted Index. The alternating order cancels this out only with
   an even number of repetitions, so that each client runs first equally often.
-* The inputs fit in the workers' memory (at most 12 GiB over 3 workers with
-  62 GB each), so after the first read they come from the page cache. The
+* The inputs fit in the workers' memory (at most 14.3 GiB over 3 workers with
+  63 GB each), so after the first read they come from the page cache. The
   first repetition can therefore be slower; it is kept, and the median of 3
   or more repetitions is not affected by it.
 
@@ -137,7 +137,7 @@ server up. `scripts/bench/run_clientbench.sh` runs both clients in turn,
 alternating which goes first, and appends one JSON line per measurement:
 
 ```sh
-PYSPARK_VENV=~/pyspark-venv scripts/bench/run_clientbench.sh -o ~/results/client.jsonl  # sc://127.0.0.1:15002
+SPARK_REMOTE=sc://10.10.1.1:15002 scripts/bench/run_clientbench.sh > ~/results/clientbench.log 2>&1
 python3 scripts/bench/summarize_client.py ~/results/client.jsonl --csv ~/results/client-summary.csv
 python3 scripts/bench/plot.py --client ~/results/client.jsonl --out ~/results/plots
 ```
@@ -155,13 +155,9 @@ each client, and the ratio of the medians. Running it next to the server
 the clients' own work and Spark's fixed cost per query.
 
 Give the server as an IP address (`SPARK_REMOTE`, default
-`sc://127.0.0.1:15002`). For a host name, the Go client connects through
-gRPC-Go's DNS resolver (`grpc.NewClient` in spark-connect-go), which also
-looks up the TXT record `_grpc_config.<host>` before the first query and
-waits for the answer. With a slow DNS server this dominates `connect`: on the
-machine of results/local-2026-11-21-client, `sc://localhost:15002` took a
-median of 0.9 s, the time its DNS server needed to answer that the record
-does not exist, and `sc://127.0.0.1:15002` about 30 ms.
-`GRPC_ENABLE_TXT_SERVICE_CONFIG=false` turns the lookup off. The PySpark
-client (gRPC C core) does not make it. The job benchmarks are not affected:
-they time the job after connecting.
+`sc://127.0.0.1:15002`; on `node0` Spark Connect listens on the LAN address
+`10.10.1.1`). For a host name, the Go client connects through gRPC-Go's DNS
+resolver (`grpc.NewClient` in spark-connect-go), which also looks up the TXT
+record `_grpc_config.<host>` before the first query, so `connect` would
+include the time the DNS server needs to answer. The job benchmarks are not
+affected: they time the job after connecting.
