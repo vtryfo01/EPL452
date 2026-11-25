@@ -121,28 +121,24 @@ same JSON lines with `client` `pyspark`:
    `scripts/data/weak_datasets.sh` run these checks for every dataset (see
    docs/datasets-and-hdfs.md).
 
-## Verified so far (week 10)
+## Verified on the cluster
 
-On the CloudLab cluster (`node0` and 3 workers, `m510` nodes with 8 cores /
-16 hardware threads and 62 GB RAM, deployed as in docs/deployment.md):
+In the run of results/cloudlab-2026-11-25 (`node0` and 3 workers, `xl170`
+nodes with 10 cores / 20 hardware threads and 64 GB RAM, set up by
+`profile.py`):
 
-* `classics-60`: both jobs equal to the reference on all 85,015 terms
-  (`verify -mode full`);
-* `sample-2000` (1,999 books, 777.9 MiB, 129,670,403 tokens, 541,397 terms,
-  11,980,430 postings): both jobs equal to the reference on all 541,397 terms
-  (`verify -mode full`);
-* `weak-1` to `weak-3` (5, 10 and 15 copies of `sample-2000`): totals exactly
-  5, 10 and 15 times the reference and the spot checks pass (`verify -copies`);
-  on 3 copies of `classics-60`, `-copies 3` passes in full and `-copies 2`
-  fails, as it should.
+* small corpus: both Go jobs equal to the expected outputs
+  (`check_cluster.sh`), and the 5 tests of the PySpark baseline pass
+  (`baseline/test_sparkjobs.py`);
+* `classics-60`: both jobs equal to the reference on all 85,015 terms;
+* `sample-2000` (1,998 books, 777 MiB, 129,662,667 tokens, 541,501 terms,
+  11,978,305 postings): totals equal to the reference and the spot checks pass;
+* `weak-1` to `weak-3` (6, 12 and 18 copies of `sample-2000`): totals exactly
+  6, 12 and 18 times the reference and the spot checks pass (`verify -copies`).
 
-First timings, one run of each job with `-format noop` on 3 workers after a
-warm-up job, used to choose the weak-scaling size (not benchmark results):
-
-| input | WordCount | Inverted Index |
-| --- | --- | --- |
-| `weak-1` (3.9 GiB) | 28 s | 106 s |
-| `weak-3` (11.9 GiB) | 88 s | 269 s |
+Earlier, on `m510` nodes in week 10, `sample-2000` (then 1,999 books) was also
+equal to the reference on every term (`verify -mode full`), and on 3 copies of
+`classics-60` `-copies 3` passed in full and `-copies 2` failed, as it should.
 
 Earlier, on one machine (Spark 4.0.5 Spark Connect server in local mode and a
 single-node HDFS 3.4.3 set up with `scripts/hdfs`, both under Ubuntu 22.04;
