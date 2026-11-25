@@ -10,7 +10,7 @@ import geni.rspec.pg as pg
 
 pc = portal.Context()
 pc.defineParameter("nodes", "Number of nodes (master + workers)", portal.ParameterType.INTEGER, 4)
-pc.defineParameter("hardware", "Hardware type", portal.ParameterType.NODETYPE, "m400")
+pc.defineParameter("hardware", "Hardware type", portal.ParameterType.NODETYPE, "xl170")
 pc.defineParameter("datasets", "Datasets to prepare after the setup", portal.ParameterType.STRING, "all",
                    [("none", "None"),
                     ("base", "classics-60 and sample-2000 (about 20 min)"),

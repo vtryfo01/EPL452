@@ -14,7 +14,7 @@
 # ~/startup.status holds "running: <step>", "OK" or "FAILED: <step>".
 #
 # Datasets: base = classics-60 and sample-2000 (cluster_datasets.sh), all =
-# also weak-1 .. weak-<workers> (weak_datasets.sh 5). Last, node0 installs the
+# also weak-1 .. weak-<workers> (weak_datasets.sh 6). Last, node0 installs the
 # PySpark baseline (setup_pyspark.sh).
 # Settings: MASTER [node0], STARTUP_TIMEOUT [1800 s to wait for the other nodes],
 # DATA_ROOT [/mydata/datasets], HADOOP_HOME [/opt/hadoop].
@@ -120,7 +120,7 @@ if [[ $DATASETS != none && ! -e $DATA_ROOT/.base-done ]]; then
 fi
 if [[ $DATASETS == all && ! -e $DATA_ROOT/.weak-done ]]; then
   begin "preparing weak-1 to weak-$WORKERS"
-  "$repo/scripts/data/weak_datasets.sh" 5 "$WORKERS"
+  "$repo/scripts/data/weak_datasets.sh" 6 "$WORKERS"
   touch "$DATA_ROOT/.weak-done"
 fi
 
