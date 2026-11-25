@@ -111,8 +111,8 @@ it is. Without N it goes back to all workers, which `check_cluster.sh` expects.
   shuffle files and results.
 * Executor memory is 75% of the RAM of `node0`, so all nodes must be the same type.
 * The daemons and the firewall rule do not survive a reboot. On a profile
-  experiment `startup.sh` sets them up again at boot; otherwise run `deploy.sh`
-  again. Neither has been tested with a real reboot.
+  experiment `startup.sh` sets them up again at boot (tested, see below);
+  otherwise run `deploy.sh` again (not tested after a reboot).
 
 ## Tested
 
@@ -136,6 +136,13 @@ threads and 64 GB RAM, on Ubuntu 22.04. The benchmarks ran on these nodes
 | test | result | time |
 | --- | --- | --- |
 | experiment from `profile.py` with `datasets` = `base`, nothing done by hand | `OK`, set up as the experiment user, `classics-60` and `sample-2000` checked, PySpark baseline tested | 25 min 35 s |
+| experiment from `profile.py` with `datasets` = `none` | `OK` on all 4 nodes | 3 min 25 s |
+| worker `node1` rebooted (`sudo reboot`), nothing done by hand | `OK` again, then `check_cluster.sh 3` passed | 4 min 1 s from the reboot to `OK` |
+| `node0` rebooted, the 3 workers left running | `OK` again: the workers reconnected within 25 s, `check_cluster.sh` passed, a file written to HDFS before the reboot kept | 5 min 14 s from the reboot to `OK` |
+| Spark and HDFS ports from outside the experiment, after both reboots | blocked, SSH open | |
+
+The reboot tests ran on 25 November 2026 on a new experiment (commit
+`1935c1f`); the times include about 3 minutes for the node to restart.
 
 The first job after a Spark restart took about 22 s on the small corpus. The
 cause is unknown, so benchmarks should not time that job.
