@@ -21,22 +21,21 @@ sample, and every list is committed with titles.
 | `testdata/small/corpus` | hand-written, 4 documents | exact expected outputs, edge cases (see docs/workloads.md) |
 | `classics-60` | `data/lists/classics-60.txt`, 60 well-known books (55.8 MiB processed, 928,771 records) | full comparison against the reference; first cluster runs |
 | `sample-2000` | `data/lists/sample-2000.txt`, 2000 random English texts (seed 452); 1,999 downloaded, #32857 has no plain-text version (777.9 MiB, 12,089,988 records); #12664 is only on the main site, without it 1,998 (777.8 MiB, 12,088,635 records) | base corpus for scaling |
-| `weak-<n>` | `scale_dataset.py --copies 5n` on `sample-2000` (about 4 GiB per worker) | weak scaling with *n* workers; `weak-3` also for strong scaling |
+| `weak-<n>` | `scale_dataset.py --copies 6n` on `sample-2000` (4.7 GiB per worker) | weak scaling with *n* workers; `weak-3` also for strong scaling |
 
-For weak scaling, `weak-<n>` is 5*n* complete copies of `sample-2000` (copy
-*k* renames document `pg84` to `pg84.r<k>`), so every worker gets about
-4 GiB. Replication keeps the vocabulary and the skew of the term
+For weak scaling, `weak-<n>` is 6*n* complete copies of `sample-2000` (copy
+*k* renames document `pg84` to `pg84.r<k>`), so every worker gets 4.7 GiB. Replication keeps the vocabulary and the skew of the term
 distribution, so the shuffle behaves like real text, and every count is
 exactly the number of copies times the source count, which `verify -copies`
 checks (docs/workloads.md).
 
-Why 4 GiB per worker: Spark reads the input in 128 MiB splits, one task each,
-and a worker on our nodes (`m510`, 8 cores, 16 hardware threads) runs 16 tasks
-at once. 4 GiB is about 32 splits per worker, two full waves, so no core waits
-for work in the read stage, and the jobs run long enough that the fixed cost of
-starting a job (a few seconds) is small. With replication 2, `weak-1` to
-`weak-3` (24 copies of 4 GiB in total) take about 48 GiB of HDFS, 16 GiB per
-worker, of the 56 GB free on each.
+Why 6 copies per worker: Spark reads the input in 128 MiB splits, one task
+each, and a worker on our nodes (`xl170`, 10 cores, 20 hardware threads) runs
+20 tasks at once. 6 copies are 38 part files per worker, about two full waves,
+so no core waits for work in the read stage, and the jobs run long enough that
+the fixed cost of starting a job (a few seconds) is small. With replication 2,
+`weak-1` to `weak-3` (36 copies, 28.6 GiB) take 57 GiB of HDFS, 19 GiB per
+worker, of the 52 GB free on each.
 
 ## Pipeline
 
@@ -53,7 +52,7 @@ python3 scripts/data/preprocess.py --raw data/raw/gutenberg --list data/lists/cl
 
 # 4. Optional: build a scaled input, by size or as exactly k complete copies
 python3 scripts/data/scale_dataset.py --src data/processed/sample-2000 --size 4G --out data/processed/big
-python3 scripts/data/scale_dataset.py --src data/processed/sample-2000 --copies 15 --out data/processed/weak-3
+python3 scripts/data/scale_dataset.py --src data/processed/sample-2000 --copies 18 --out data/processed/weak-3
 
 # Tests of the scripts
 python3 scripts/data/test_datasets.py
@@ -65,7 +64,7 @@ data under `/mydata/datasets`):
 
 ```sh
 scripts/data/cluster_datasets.sh      # classics-60 and sample-2000 (about 20 min)
-scripts/data/weak_datasets.sh 5       # weak-1 to weak-3: 5, 10 and 15 copies of sample-2000
+scripts/data/weak_datasets.sh 6       # weak-1 to weak-3: 6, 12 and 18 copies of sample-2000
 ```
 
 On an experiment started from our CloudLab profile, its `datasets` parameter
