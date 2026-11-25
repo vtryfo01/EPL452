@@ -1,0 +1,11 @@
+55.8 M   111.6 M  /datasets/classics-60
+409      818      /datasets/corpus
+778.1 M  1.5 G    /datasets/sample-2000
+4.7 G    9.5 G    /datasets/weak-1
+9.5 G    19.0 G   /datasets/weak-2
+14.3 G   28.7 G   /datasets/weak-3
+spark.master                       spark://node0:7077
+spark.local.dir                    /mydata/spark/local
+spark.driver.memory                8g
+spark.executor.memory              47g
+spark.connect.grpc.binding.address 10.10.1.1

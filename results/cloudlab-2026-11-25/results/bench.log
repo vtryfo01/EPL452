@@ -1,0 +1,275 @@
+run_benchmarks: 08:03:19 80 runs: 4 x (workers:input 1:weak-3 1:weak-1 2:weak-3 2:weak-2 3:weak-3) x (wordcount invertedindex) x (go pyspark)
+setup_pyspark: installing pyspark-client==4.0.5 into /opt/pyspark
+setup_pyspark: testing the baseline on hdfs://node0:9000/datasets/corpus through sc://node0:15002
+Ran 5 tests in 1.416s
+
+OK
+setup_pyspark: OK: run the baseline with /opt/pyspark/bin/python baseline/wordcount.py ...
+run_benchmarks: 08:03:27 using 1 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 1 of 3 workers
+run_benchmarks: 08:03:44 [1/80] repetition 1: wordcount on weak-3, 1 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 136.12s
+run_benchmarks: 08:06:00 [2/80] repetition 1: wordcount on weak-3, 1 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 135.53s
+run_benchmarks: 08:08:16 [3/80] repetition 1: invertedindex on weak-3, 1 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 450.06s
+run_benchmarks: 08:15:46 [4/80] repetition 1: invertedindex on weak-3, 1 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 439.41s
+run_benchmarks: 08:23:06 [5/80] repetition 1: wordcount on weak-1, 1 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-1 took 46.78s
+run_benchmarks: 08:23:53 [6/80] repetition 1: wordcount on weak-1, 1 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-1 took 46.80s
+run_benchmarks: 08:24:41 [7/80] repetition 1: invertedindex on weak-1, 1 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-1 took 153.16s
+run_benchmarks: 08:27:14 [8/80] repetition 1: invertedindex on weak-1, 1 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-1 took 153.23s
+run_benchmarks: 08:29:48 using 2 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 2 of 3 workers
+run_benchmarks: 08:30:04 [9/80] repetition 1: wordcount on weak-3, 2 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 71.83s
+run_benchmarks: 08:31:16 [10/80] repetition 1: wordcount on weak-3, 2 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 68.16s
+run_benchmarks: 08:32:25 [11/80] repetition 1: invertedindex on weak-3, 2 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 233.93s
+run_benchmarks: 08:36:19 [12/80] repetition 1: invertedindex on weak-3, 2 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 232.14s
+run_benchmarks: 08:40:11 [13/80] repetition 1: wordcount on weak-2, 2 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-2 took 45.47s
+run_benchmarks: 08:40:57 [14/80] repetition 1: wordcount on weak-2, 2 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-2 took 44.83s
+run_benchmarks: 08:41:42 [15/80] repetition 1: invertedindex on weak-2, 2 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-2 took 154.67s
+run_benchmarks: 08:44:17 [16/80] repetition 1: invertedindex on weak-2, 2 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-2 took 155.10s
+run_benchmarks: 08:46:53 using 3 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 3 of 3 workers
+run_benchmarks: 08:47:08 [17/80] repetition 1: wordcount on weak-3, 3 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 51.08s
+run_benchmarks: 08:47:59 [18/80] repetition 1: wordcount on weak-3, 3 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 47.36s
+run_benchmarks: 08:48:48 [19/80] repetition 1: invertedindex on weak-3, 3 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 164.87s
+run_benchmarks: 08:51:33 [20/80] repetition 1: invertedindex on weak-3, 3 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 160.79s
+run_benchmarks: 08:54:14 using 1 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 1 of 3 workers
+run_benchmarks: 08:54:30 [21/80] repetition 2: wordcount on weak-3, 1 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 132.95s
+run_benchmarks: 08:56:44 [22/80] repetition 2: wordcount on weak-3, 1 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 132.48s
+run_benchmarks: 08:58:57 [23/80] repetition 2: invertedindex on weak-3, 1 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 450.51s
+run_benchmarks: 09:06:28 [24/80] repetition 2: invertedindex on weak-3, 1 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 442.39s
+run_benchmarks: 09:13:50 [25/80] repetition 2: wordcount on weak-1, 1 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-1 took 46.97s
+run_benchmarks: 09:14:38 [26/80] repetition 2: wordcount on weak-1, 1 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-1 took 45.56s
+run_benchmarks: 09:15:23 [27/80] repetition 2: invertedindex on weak-1, 1 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-1 took 154.52s
+run_benchmarks: 09:17:59 [28/80] repetition 2: invertedindex on weak-1, 1 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-1 took 150.45s
+run_benchmarks: 09:20:29 using 2 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 2 of 3 workers
+run_benchmarks: 09:20:45 [29/80] repetition 2: wordcount on weak-3, 2 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 72.16s
+run_benchmarks: 09:21:58 [30/80] repetition 2: wordcount on weak-3, 2 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 67.85s
+run_benchmarks: 09:23:06 [31/80] repetition 2: invertedindex on weak-3, 2 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 239.44s
+run_benchmarks: 09:27:06 [32/80] repetition 2: invertedindex on weak-3, 2 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 226.29s
+run_benchmarks: 09:30:52 [33/80] repetition 2: wordcount on weak-2, 2 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-2 took 46.53s
+run_benchmarks: 09:31:39 [34/80] repetition 2: wordcount on weak-2, 2 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-2 took 45.05s
+run_benchmarks: 09:32:25 [35/80] repetition 2: invertedindex on weak-2, 2 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-2 took 154.47s
+run_benchmarks: 09:35:00 [36/80] repetition 2: invertedindex on weak-2, 2 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-2 took 156.29s
+run_benchmarks: 09:37:36 using 3 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 3 of 3 workers
+run_benchmarks: 09:37:51 [37/80] repetition 2: wordcount on weak-3, 3 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 50.90s
+run_benchmarks: 09:38:43 [38/80] repetition 2: wordcount on weak-3, 3 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 46.78s
+run_benchmarks: 09:39:30 [39/80] repetition 2: invertedindex on weak-3, 3 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 161.81s
+run_benchmarks: 09:42:13 [40/80] repetition 2: invertedindex on weak-3, 3 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 154.65s
+run_benchmarks: 09:44:47 using 1 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 1 of 3 workers
+run_benchmarks: 09:45:03 [41/80] repetition 3: wordcount on weak-3, 1 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 134.49s
+run_benchmarks: 09:47:18 [42/80] repetition 3: wordcount on weak-3, 1 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 133.60s
+run_benchmarks: 09:49:32 [43/80] repetition 3: invertedindex on weak-3, 1 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 458.36s
+run_benchmarks: 09:57:11 [44/80] repetition 3: invertedindex on weak-3, 1 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 441.93s
+run_benchmarks: 10:04:33 [45/80] repetition 3: wordcount on weak-1, 1 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-1 took 46.92s
+run_benchmarks: 10:05:20 [46/80] repetition 3: wordcount on weak-1, 1 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-1 took 45.82s
+run_benchmarks: 10:06:07 [47/80] repetition 3: invertedindex on weak-1, 1 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-1 took 152.97s
+run_benchmarks: 10:08:40 [48/80] repetition 3: invertedindex on weak-1, 1 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-1 took 152.63s
+run_benchmarks: 10:11:13 using 2 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 2 of 3 workers
+run_benchmarks: 10:11:29 [49/80] repetition 3: wordcount on weak-3, 2 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 73.51s
+run_benchmarks: 10:12:43 [50/80] repetition 3: wordcount on weak-3, 2 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 68.56s
+run_benchmarks: 10:13:52 [51/80] repetition 3: invertedindex on weak-3, 2 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 234.12s
+run_benchmarks: 10:17:46 [52/80] repetition 3: invertedindex on weak-3, 2 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 228.21s
+run_benchmarks: 10:21:35 [53/80] repetition 3: wordcount on weak-2, 2 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-2 took 45.87s
+run_benchmarks: 10:22:21 [54/80] repetition 3: wordcount on weak-2, 2 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-2 took 44.83s
+run_benchmarks: 10:23:06 [55/80] repetition 3: invertedindex on weak-2, 2 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-2 took 161.11s
+run_benchmarks: 10:25:47 [56/80] repetition 3: invertedindex on weak-2, 2 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-2 took 158.11s
+run_benchmarks: 10:28:26 using 3 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 3 of 3 workers
+run_benchmarks: 10:28:42 [57/80] repetition 3: wordcount on weak-3, 3 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 50.27s
+run_benchmarks: 10:29:32 [58/80] repetition 3: wordcount on weak-3, 3 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 46.54s
+run_benchmarks: 10:30:19 [59/80] repetition 3: invertedindex on weak-3, 3 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 163.50s
+run_benchmarks: 10:33:03 [60/80] repetition 3: invertedindex on weak-3, 3 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 158.11s
+run_benchmarks: 10:35:42 using 1 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 1 of 3 workers
+run_benchmarks: 10:35:58 [61/80] repetition 4: wordcount on weak-3, 1 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 133.51s
+run_benchmarks: 10:38:13 [62/80] repetition 4: wordcount on weak-3, 1 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 131.96s
+run_benchmarks: 10:40:25 [63/80] repetition 4: invertedindex on weak-3, 1 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 448.52s
+run_benchmarks: 10:47:54 [64/80] repetition 4: invertedindex on weak-3, 1 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 441.60s
+run_benchmarks: 10:55:15 [65/80] repetition 4: wordcount on weak-1, 1 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-1 took 46.72s
+run_benchmarks: 10:56:03 [66/80] repetition 4: wordcount on weak-1, 1 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-1 took 45.36s
+run_benchmarks: 10:56:48 [67/80] repetition 4: invertedindex on weak-1, 1 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-1 took 155.44s
+run_benchmarks: 10:59:24 [68/80] repetition 4: invertedindex on weak-1, 1 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-1 took 151.84s
+run_benchmarks: 11:01:56 using 2 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 2 of 3 workers
+run_benchmarks: 11:02:12 [69/80] repetition 4: wordcount on weak-3, 2 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 72.91s
+run_benchmarks: 11:03:26 [70/80] repetition 4: wordcount on weak-3, 2 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 68.22s
+run_benchmarks: 11:04:34 [71/80] repetition 4: invertedindex on weak-3, 2 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 238.78s
+run_benchmarks: 11:08:34 [72/80] repetition 4: invertedindex on weak-3, 2 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 233.10s
+run_benchmarks: 11:12:27 [73/80] repetition 4: wordcount on weak-2, 2 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-2 took 45.51s
+run_benchmarks: 11:13:13 [74/80] repetition 4: wordcount on weak-2, 2 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-2 took 44.68s
+run_benchmarks: 11:13:58 [75/80] repetition 4: invertedindex on weak-2, 2 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-2 took 156.44s
+run_benchmarks: 11:16:35 [76/80] repetition 4: invertedindex on weak-2, 2 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-2 took 155.65s
+run_benchmarks: 11:19:11 using 3 workers
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 3 of 3 workers
+run_benchmarks: 11:19:26 [77/80] repetition 4: wordcount on weak-3, 3 workers, pyspark
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 50.35s
+run_benchmarks: 11:20:17 [78/80] repetition 4: wordcount on weak-3, 3 workers, go
+wordcount: write of hdfs://node0:9000/datasets/weak-3 took 46.87s
+run_benchmarks: 11:21:04 [79/80] repetition 4: invertedindex on weak-3, 3 workers, pyspark
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 164.60s
+run_benchmarks: 11:23:49 [80/80] repetition 4: invertedindex on weak-3, 3 workers, go
+invertedindex: write of hdfs://node0:9000/datasets/weak-3 took 158.25s
+stopping org.apache.spark.sql.connect.service.SparkConnectServer
+starting org.apache.spark.sql.connect.service.SparkConnectServer, logging to /mydata/spark/logs/spark-apapan03-org.apache.spark.sql.connect.service.SparkConnectServer-1-node0.spark-bench-v3.ucy-coast-teach-pg0.utah.cloudlab.us.out
+Spark Connect uses 3 of 3 workers
+## WordCount
+
+All runs (median):
+
+| input | workers | Go (s, runs) | PySpark (s, runs) | PySpark / Go |
+| --- | --- | --- | --- | --- |
+| weak-1 | 1 | 46.2 (4) | 46.8 (4) | 1.01 |
+| weak-2 | 2 | 45.3 (4) | 45.2 (4) | 1.00 |
+| weak-3 | 1 | 133.5 (4) | 133.6 (4) | 1.00 |
+| weak-3 | 2 | 70.0 (4) | 70.4 (4) | 1.00 |
+| weak-3 | 3 | 48.6 (4) | 48.9 (4) | 1.01 |
+
+Strong scaling (weak-3):
+
+| workers | Go (s) | speedup | efficiency | PySpark (s) | speedup | efficiency |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 133.5 | 1.00 | 1.00 | 133.6 | 1.00 | 1.00 |
+| 2 | 70.0 | 1.91 | 0.95 | 70.4 | 1.90 | 0.95 |
+| 3 | 48.6 | 2.75 | 0.92 | 48.9 | 2.73 | 0.91 |
+
+Weak scaling (weak-n on n workers):
+
+| workers | input | Go (s) | efficiency | PySpark (s) | efficiency |
+| --- | --- | --- | --- | --- | --- |
+| 1 | weak-1 | 46.2 | 1.00 | 46.8 | 1.00 |
+| 2 | weak-2 | 45.3 | 1.02 | 45.2 | 1.04 |
+| 3 | weak-3 | 48.6 | 0.95 | 48.9 | 0.96 |
+
+## Inverted Index
+
+All runs (median):
+
+| input | workers | Go (s, runs) | PySpark (s, runs) | PySpark / Go |
+| --- | --- | --- | --- | --- |
+| weak-1 | 1 | 152.4 (4) | 153.9 (4) | 1.01 |
+| weak-2 | 2 | 156.0 (4) | 155.8 (4) | 1.00 |
+| weak-3 | 1 | 446.2 (4) | 445.2 (4) | 1.00 |
+| weak-3 | 2 | 233.5 (4) | 235.5 (4) | 1.01 |
+| weak-3 | 3 | 160.9 (4) | 161.3 (4) | 1.00 |
+
+Strong scaling (weak-3):
+
+| workers | Go (s) | speedup | efficiency | PySpark (s) | speedup | efficiency |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 446.2 | 1.00 | 1.00 | 445.2 | 1.00 | 1.00 |
+| 2 | 233.5 | 1.91 | 0.96 | 235.5 | 1.89 | 0.95 |
+| 3 | 160.9 | 2.77 | 0.92 | 161.3 | 2.76 | 0.92 |
+
+Weak scaling (weak-n on n workers):
+
+| workers | input | Go (s) | efficiency | PySpark (s) | efficiency |
+| --- | --- | --- | --- | --- | --- |
+| 1 | weak-1 | 152.4 | 1.00 | 153.9 | 1.00 |
+| 2 | weak-2 | 156.0 | 0.98 | 155.8 | 0.99 |
+| 3 | weak-3 | 160.9 | 0.95 | 161.3 | 0.95 |
+
+run_benchmarks: 11:26:35 done: 80 runs in /users/apapan03/results/runs.jsonl

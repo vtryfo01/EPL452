@@ -1,0 +1,67 @@
+weak_datasets: weak-1: 6 copies of sample-2000
+weak-1: 11988 documents, 4.7 GiB in 38 part files (6 copies of sample-2000 started) -> /mydata/datasets/processed/weak-1
+load_hdfs: copying 39 files (5074886029 bytes) from /mydata/datasets/processed/weak-1 to /datasets/weak-1
+load_hdfs: copied in 13402 ms
+  Total size:	5074886029 B
+  Total files:	39
+  Total blocks (validated):	39 (avg. block size 130125282 B)
+  Average block replication:	2.0
+load_hdfs: OK
+weak_datasets: weak-1: checking wordcount
+verify: computing the reference wordcount of /mydata/datasets/processed/sample-2000
+verify: expecting 6 complete copies of /mydata/datasets/processed/sample-2000
+verify: totals: spark {Terms:541501 Total:777976002}, reference {Terms:541501 Total:777976002}
+verify: spot-checking 63 terms
+OK
+weak_datasets: weak-1: checking invertedindex
+verify: computing the reference invertedindex of /mydata/datasets/processed/sample-2000
+verify: expecting 6 complete copies of /mydata/datasets/processed/sample-2000
+verify: totals: spark {Terms:541501 Total:71869830}, reference {Terms:541501 Total:71869830}
+verify: spot-checking 63 terms
+OK
+weak_datasets: weak-2: 12 copies of sample-2000
+weak-2: 23976 documents, 9.5 GiB in 77 part files (12 copies of sample-2000 started) -> /mydata/datasets/processed/weak-2
+load_hdfs: copying 78 files (10210214971 bytes) from /mydata/datasets/processed/weak-2 to /datasets/weak-2
+load_hdfs: copied in 23161 ms
+  Total size:	10210214971 B
+  Total files:	78
+  Total blocks (validated):	78 (avg. block size 130900191 B)
+  Average block replication:	2.0
+load_hdfs: OK
+weak_datasets: weak-2: checking wordcount
+verify: computing the reference wordcount of /mydata/datasets/processed/sample-2000
+verify: expecting 12 complete copies of /mydata/datasets/processed/sample-2000
+verify: totals: spark {Terms:541501 Total:1555952004}, reference {Terms:541501 Total:1555952004}
+verify: spot-checking 63 terms
+OK
+weak_datasets: weak-2: checking invertedindex
+verify: computing the reference invertedindex of /mydata/datasets/processed/sample-2000
+verify: expecting 12 complete copies of /mydata/datasets/processed/sample-2000
+verify: totals: spark {Terms:541501 Total:143739660}, reference {Terms:541501 Total:143739660}
+verify: spot-checking 63 terms
+OK
+weak_datasets: weak-3: 18 copies of sample-2000
+weak-3: 35964 documents, 14.3 GiB in 115 part files (18 copies of sample-2000 started) -> /mydata/datasets/processed/weak-3
+load_hdfs: copying 116 files (15393898277 bytes) from /mydata/datasets/processed/weak-3 to /datasets/weak-3
+load_hdfs: copied in 63394 ms
+  Total size:	15393898277 B
+  Total files:	116
+  Total blocks (validated):	116 (avg. block size 132706019 B)
+  Average block replication:	2.0
+load_hdfs: OK
+weak_datasets: weak-3: checking wordcount
+verify: computing the reference wordcount of /mydata/datasets/processed/sample-2000
+verify: expecting 18 complete copies of /mydata/datasets/processed/sample-2000
+verify: totals: spark {Terms:541501 Total:2333928006}, reference {Terms:541501 Total:2333928006}
+verify: spot-checking 63 terms
+OK
+weak_datasets: weak-3: checking invertedindex
+verify: computing the reference invertedindex of /mydata/datasets/processed/sample-2000
+verify: expecting 18 complete copies of /mydata/datasets/processed/sample-2000
+verify: totals: spark {Terms:541501 Total:215609490}, reference {Terms:541501 Total:215609490}
+verify: spot-checking 63 terms
+OK
+weak_datasets: done
+weak-1: 6 copies, 4839 MiB, hdfs://node0:9000/datasets/weak-1, verify OK: wordcount 46s invertedindex 89s
+weak-2: 12 copies, 9737 MiB, hdfs://node0:9000/datasets/weak-2, verify OK: wordcount 90s invertedindex 180s
+weak-3: 18 copies, 14680 MiB, hdfs://node0:9000/datasets/weak-3, verify OK: wordcount 103s invertedindex 223s
